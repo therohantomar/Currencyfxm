@@ -1,13 +1,226 @@
 ---
-import '../styles/global.css';
-import 'aos/dist/aos.css';
-const { title = 'Currency FXM | Trade with clarity', description = 'Trade forex, metals and global indices with Currency FXM.' } = Astro.props;
-const groups = { MARKETS: [['All markets','/markets'],['EUR/USD','/markets/eur-usd'],['Market analysis','/markets#chart']], ACCOUNTS:[['Account types','/#accounts'],['Free demo account','/signup'],['Open live account','/signup']], PLATFORMS:[['Web, mobile & desktop','/#platforms']], TOOLS:[['Trading calculators','/#tools'],['Economic calendar','/#tools']], LEARN:[['Trading academy','/#guide'],['Webinars','/#guide'],['FAQ','/#faq']], COMPANY:[['About us','/#trust'],['Contact','/#footer'],['Client login','/login']] };
+import "../styles/global.css";
+import "aos/dist/aos.css";
+const {
+  title = "Currency FXM | Trade with clarity",
+  description = "Trade forex, metals and global indices with Currency FXM.",
+} = Astro.props;
+const groups = {
+  MARKETS: [
+    ["All markets", "/markets"],
+    ["EUR/USD", "/markets/eur-usd"],
+    ["Market analysis", "/markets#chart"],
+  ],
+  ACCOUNTS: [
+    ["Account types", "/#accounts"],
+    ["Free demo account", "/signup"],
+    ["Open live account", "/signup"],
+  ],
+  PLATFORMS: [["Web, mobile & desktop", "/#platforms"]],
+  TOOLS: [
+    ["Trading calculators", "/#tools"],
+    ["Economic calendar", "/#tools"],
+  ],
+  LEARN: [
+    ["Trading academy", "/#guide"],
+    ["Webinars", "/#guide"],
+    ["FAQ", "/#faq"],
+  ],
+  COMPANY: [
+    ["About us", "/#trust"],
+    ["Contact", "/#footer"],
+    ["Client login", "/login"],
+  ],
+};
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><title>{title}</title><link rel="icon" href="/favicon.svg"/></head><body>
-<header class="site-header"><div class="container header-inner"><a class="logo" href="/"><img src="/logo.svg" alt=""/><span>Currency <em>FXM</em></span></a><nav class="desktop-nav"><a href="/markets">Markets</a><a href="/#accounts">Accounts</a><a href="/#platforms">Platforms</a><a href="/#tools">Tools</a><a href="/#guide">Learn</a><a href="/#footer">Company</a><a href="/login">Log in</a><a class="btn primary" href="/signup">Open Account →</a></nav><button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div><div class="mobile-menu"><div class="container">{Object.entries(groups).map(([name, links])=><div class="group"><strong>{name}</strong>{links.map(([label,url])=><a href={url}>{label}</a>)}</div>)}</div></div></header>
-<slot/>
-<footer class="footer" id="footer"><div class="container"><div class="footer-grid"><div><a class="logo" href="/"><img src="/logo.svg" alt=""/><span>Currency <em>FXM</em></span></a><p class="muted">A multi-asset broker giving traders across multiple countries access to forex, metals and indices on fast, reliable platforms.</p><p class="muted">☎ [Phone number]<br/>✉ support@currencyfxm.com<br/>⌖ [Registered office address]</p></div><div class="footer-links">{Object.entries({Trading:[['Markets','/markets'],['Account types','/#accounts'],['Platforms','/#platforms'],['Tools & calculators','/#tools']],Learn:[['Trading academy','/#guide'],['Market analysis','/markets'],['Webinars','/#guide'],['FAQ','/#faq']],Company:[['About us','/#trust'],['Contact','/#footer'],['Free demo','/signup'],['Client login','/login']],Legal:[['Risk disclosure','/#risk'],['Privacy policy','/#risk'],['Terms & conditions','/#risk'],['Cookie policy','/#risk']]}).map(([group,links])=><div><h4>{group}</h4>{links.map(([label,url])=><a href={url}>{label}</a>)}</div>)}</div></div><div class="legal"><p><b>Licence:</b> [Company legal name] is authorised and regulated by [Regulator name] under licence number [Licence no.]. Registered in [Jurisdiction], company number [Company no.].</p><p id="risk"><b>Risk warning:</b> Trading forex and CFDs on margin carries a high level of risk and may not be suitable for all investors. You could lose more than your initial deposit. Make sure you understand the risks involved and seek independent advice if necessary.</p>© 2026 Currency FXM. All rights reserved.</div></div></footer>
-<aside class="cookie" hidden><b>We value your privacy</b><p>We use essential cookies to run this site and, with your permission, analytics and marketing cookies to improve it. See our <a href="/#risk" style="color:var(--teal)">cookie policy</a>.</p><div class="cookie-actions"><button class="btn primary" data-cookie="accept">Accept all</button><button class="btn secondary" data-cookie="reject">Reject all</button><button class="btn secondary" data-cookie="settings">Cookie settings</button></div></aside><div class="toast" role="status"></div>
-<script>import AOS from 'aos';AOS.init({once:true,offset:80,duration:700});const toggle=document.querySelector('.menu-toggle'),menu=document.querySelector('.mobile-menu');toggle?.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.textContent=open?'×':'☰';toggle.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':''});menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.style.overflow='';toggle.textContent='☰'}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu?.classList.remove('open');document.body.style.overflow='';toggle.textContent='☰'}});const banner=document.querySelector('.cookie');if(!localStorage.getItem('fxm-cookie'))banner.hidden=false;banner?.querySelectorAll('[data-cookie]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('fxm-cookie',b.dataset.cookie);banner.hidden=true}));</script>
-</body></html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">
+          <img src="/logo.svg" alt="" />
+          <span>
+            Currency <em>FXM</em>
+          </span>
+        </a>
+        <nav class="desktop-nav">
+          <a href="/markets">Markets</a>
+          <a href="/#accounts">Accounts</a>
+          <a href="/#platforms">Platforms</a>
+          <a href="/#tools">Tools</a>
+          <a href="/#guide">Learn</a>
+          <a href="/#footer">Company</a>
+          <a href="/login">Log in</a>
+          <a class="btn primary" href="/signup">
+            Open Account →
+          </a>
+        </nav>
+        <button
+          class="menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+      <div class="mobile-menu">
+        <div class="container">
+          {Object.entries(groups).map(([name, links]) => (
+            <div class="group">
+              <strong>{name}</strong>
+              {links.map(([label, url]) => (
+                <a href={url}>{label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </header>
+    <slot />
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="logo" href="/">
+              <img src="/logo.svg" alt="" />
+              <span>
+                Currency <em>FXM</em>
+              </span>
+            </a>
+            <p class="muted">
+              A multi-asset broker giving traders across multiple countries
+              access to forex, metals and indices on fast, reliable platforms.
+            </p>
+            <p class="muted">
+              ☎ [Phone number]
+              <br />✉ support@currencyfxm.com
+              <br />⌖ [Registered office address]
+            </p>
+          </div>
+          <div class="footer-links">
+            {Object.entries({
+              Trading: [
+                ["Markets", "/markets"],
+                ["Account types", "/#accounts"],
+                ["Platforms", "/#platforms"],
+                ["Tools & calculators", "/#tools"],
+              ],
+              Learn: [
+                ["Trading academy", "/#guide"],
+                ["Market analysis", "/markets"],
+                ["Webinars", "/#guide"],
+                ["FAQ", "/#faq"],
+              ],
+              Company: [
+                ["About us", "/#trust"],
+                ["Contact", "/#footer"],
+                ["Free demo", "/signup"],
+                ["Client login", "/login"],
+              ],
+              Legal: [
+                ["Risk disclosure", "/#risk"],
+                ["Privacy policy", "/#risk"],
+                ["Terms & conditions", "/#risk"],
+                ["Cookie policy", "/#risk"],
+              ],
+            }).map(([group, links]) => (
+              <div>
+                <h4>{group}</h4>
+                {links.map(([label, url]) => (
+                  <a href={url}>{label}</a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="legal">
+          <p>
+            <b>Licence:</b> [Company legal name] is authorised and regulated by
+            [Regulator name] under licence number [Licence no.]. Registered in
+            [Jurisdiction], company number [Company no.].
+          </p>
+          <p id="risk">
+            <b>Risk warning:</b> Trading forex and CFDs on margin carries a high
+            level of risk and may not be suitable for all investors. You could
+            lose more than your initial deposit. Make sure you understand the
+            risks involved and seek independent advice if necessary.
+          </p>
+          © 2026 Currency FXM. All rights reserved.
+        </div>
+      </div>
+    </footer>
+    <aside class="cookie" hidden>
+      <b>We value your privacy</b>
+      <p>
+        We use essential cookies to run this site and, with your permission,
+        analytics and marketing cookies to improve it. See our{" "}
+        <a href="/#risk" style="color:var(--teal)">
+          cookie policy
+        </a>
+        .
+      </p>
+      <div class="cookie-actions">
+        <button class="btn primary" data-cookie="accept">
+          Accept all
+        </button>
+        <button class="btn secondary" data-cookie="reject">
+          Reject all
+        </button>
+        <button class="btn secondary" data-cookie="settings">
+          Cookie settings
+        </button>
+      </div>
+    </aside>
+    <div class="toast" role="status"></div>
+    <script>
+      import AOS from "aos";
+      AOS.init({
+        once: true,
+        offset: 72,
+        duration: 650,
+        easing: "ease-out-cubic",
+        delay: 80,
+        disable: () =>
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
+      const toggle = document.querySelector(".menu-toggle"),
+        menu = document.querySelector(".mobile-menu");
+      toggle?.addEventListener("click", () => {
+        const open = menu.classList.toggle("open");
+        toggle.textContent = open ? "×" : "☰";
+        toggle.setAttribute("aria-expanded", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+      menu?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          menu.classList.remove("open");
+          document.body.style.overflow = "";
+          toggle.textContent = "☰";
+        }),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          menu?.classList.remove("open");
+          document.body.style.overflow = "";
+          toggle.textContent = "☰";
+        }
+      });
+      const banner = document.querySelector(".cookie");
+      if (!localStorage.getItem("fxm-cookie")) banner.hidden = false;
+      banner?.querySelectorAll("[data-cookie]").forEach((b) =>
+        b.addEventListener("click", () => {
+          localStorage.setItem("fxm-cookie", b.dataset.cookie);
+          banner.hidden = true;
+        }),
+      );
+    </script>
+  </body>
+</html>

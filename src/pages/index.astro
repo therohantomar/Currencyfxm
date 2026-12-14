@@ -1,14 +1,494 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';import CTA from '../components/CTA.astro';import MarketCards from '../components/MarketCards.astro';import SessionClock from '../components/SessionClock.astro';
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CTA from "../components/CTA.astro";
+import MarketCards from "../components/MarketCards.astro";
+import SessionClock from "../components/SessionClock.astro";
 ---
-<SiteLayout><section class="hero"><div class="container"><div class="hero-copy" data-aos="fade-up"><span class="badge"><i class="dot"></i> Markets open 24/5 · Forex · Metals · Indices</span><h1>Trade the world's currency markets with <span>clarity</span> and confidence.</h1><p>Currency FXM gives traders across multiple countries access to major forex pairs, gold and global indices — with competitive spreads, fast platforms and education at every step.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="btn primary" href="/signup">Open Account →</a><a class="btn secondary" href="/signup">Free Demo</a></div><small class="muted">Trading involves significant risk of loss. Prices shown are indicative.</small></div><div class="ticker">{[['EUR/USD','1.0862','+0.21%'],['GBP/USD','1.2714','−0.14%'],['USD/JPY','151.42','+0.32%'],['XAU/USD','2,341.60','+0.48%']].map(([pair,price,change])=><div><small>{pair}</small><b>{price}</b> <small style="display:inline;color:#42bf6a">{change}</small></div>)}</div></div></section>
-<section class="section"><div class="container"><header class="section-head" data-aos="fade-up"><span class="eyebrow">YOUR TRADING PATH</span><h2>Wherever you are in your journey, start in the right place</h2><p>Choose the profile that sounds most like you and we'll point you to the tools, accounts and learning that fit.</p></header><div class="tabs" role="tablist"><button class="active" data-path="beginner">Beginner</button><button data-path="active">Active</button><button data-path="professional">Professional</button></div><article class="card path-content" id="path-card"><span class="eyebrow">A CONFIDENT FIRST STEP</span><h3 id="path-title">Learn the basics with zero pressure</h3><p id="path-desc" class="muted">Start on a free demo account, follow our structured academy and understand pips, lots and leverage before you risk real money.</p><a href="/#guide" style="color:var(--teal);font-weight:700">Explore →</a><div class="checklist" id="path-list"><span>Free demo account with virtual funds</span><span>Beginner's guide & video lessons</span><span>Standard account with no commission</span></div></article></div></section>
-<section class="section alt"><div class="container"><header class="section-head"><span class="eyebrow">POPULAR MARKETS</span><h2>Trade the instruments the world watches</h2><p>From EUR/USD to gold and the US Tech 100, access deep liquidity on the markets that matter.</p><a href="/markets" style="color:var(--teal);font-weight:700">View all markets →</a></header><MarketCards/></div></section>
-<section class="section dark" id="platforms"><div class="container two-col"><div><span class="eyebrow">PLATFORMS</span><h2>One account. Every screen.</h2><p class="muted">Trade from your browser, phone or desktop with synchronised watchlists, advanced charting and one-click order execution.</p><div class="platform-list"><div class="dark-card platform">⌘<br/>Web</div><div class="dark-card platform">▯<br/>Mobile</div><div class="dark-card platform">▣<br/>Desktop</div></div><p><a class="btn primary" href="/#platforms">Explore platforms ↓</a></p></div><div class="chartbox">Trading workspace preview</div></div></section>
-<SessionClock/>
-<section class="section" id="accounts"><div class="container"><header class="section-head center"><span class="eyebrow">ACCOUNTS</span><h2>An account for every style of trading</h2><p>Compare our three account types. All include access to every platform, free education and segregated client funds.</p></header><div class="account-grid">{[['Standard','For new traders','From 1.0 pips','All core instruments','Web, mobile & desktop','Free education library','Email & chat support'],['Pro','For active traders','From 0.6 pips','Tighter spreads','Advanced charting tools','Priority support','Weekly market webinars'],['Elite','For professionals','From 0.0 pips','Raw spreads','Dedicated account manager','Faster execution routing','Custom reporting']].map(([name,sub,price,...features])=><article class:list={['card','account',name==='Pro'&&'popular']}><span class="eyebrow">{name==='Pro'?'MOST POPULAR':sub}</span><h3>{name}</h3><h2>{price}</h2><small>Commission: {name==='Elite'?'[Per lot]':'None'}</small><ul>{features.map(f=><li>{f}</li>)}</ul><a class="btn primary" href="/signup">Open {name}</a></article>)}</div><h3 style="margin-top:55px">Compare accounts side by side</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>FEATURE</th><th>STANDARD</th><th>PRO</th><th>ELITE</th></tr></thead><tbody>{[['Minimum deposit','[Min. deposit]','[Min. deposit]','[Min. deposit]'],['Spreads','From 1.0 pips','From 0.6 pips','From 0.0 pips'],['Commission','None','None','[Per lot]'],['Max leverage','[Max leverage]','[Max leverage]','[Max leverage]']].map(row=><tr>{row.map(x=><td>{x}</td>)}</tr>)}</tbody></table></div></div></section>
-<section class="section alt" id="guide"><div class="container two-col"><div><img class="book-img" src="/images/guide-book-reference.png" alt="Forex beginner guide book cover"/></div><div><span class="eyebrow">FREE DOWNLOAD</span><h2>The Forex Beginner's Guide</h2><p>A 30-page, jargon-free introduction to how currency markets work: reading quotes, calculating pips, using leverage responsibly and building a simple risk plan.</p><p>📖 How currency pairs are priced<br/>📖 Pips, lots and margin explained<br/>📖 Reading a candlestick chart<br/>📖 Risk management basics</p><form class="card form-card" id="guide-form"><label>Full name<input required name="name" autocomplete="name"/></label><label>Email address<input required type="email" name="email" autocomplete="email"/></label><label><input type="checkbox" required/> I agree to receive market insights and marketing emails from Currency FXM. I can unsubscribe at any time.</label><button class="btn primary" type="submit">Download the guide</button><small class="muted">We respect your privacy. See our privacy policy for details.</small></form></div></div></section>
-<section class="section"><div class="container"><header class="section-head center"><span class="eyebrow">GET STARTED</span><h2>Start trading in 4 simple steps</h2></header><div class="steps">{[['♙','REGISTER','Create your account in a few minutes with basic details.'],['▤','VERIFY','Upload your ID and proof of address securely.'],['▣','FUND','Deposit using your preferred supported payment method.'],['↗','TRADE','Access 12+ markets on web, mobile or desktop.']].map(([icon,label,text],i)=><div class="step" data-aos="fade-up" data-aos-delay={i*150}><div class="step-icon">{icon}</div><div><small class="eyebrow">STEP {i+1}</small><h3 style="margin:5px 0">{label[0]+label.slice(1).toLowerCase()}</h3><p class="muted">{text}</p></div></div>)}</div></div></section>
-<section class="section dark" id="trust"><div class="container"><header class="section-head"><span class="eyebrow">WHY CURRENCY FXM</span><h2>Built around your confidence</h2></header><div class="trust-grid">{[['🔒','Segregated funds','Client money is held separately from company funds in [Bank tier] banks.'],['▥','Transparent pricing','Clear spreads and commissions, with no hidden fees on trades.'],['↯','Fast execution','Responsive platforms keep your trading decisions moving.'],['✓','Support when needed','Our team is here to help you navigate your account.']].map(([icon,title,text])=><div class="dark-card"><div style="font-size:1.5rem;color:var(--teal)">{icon}</div><h3>{title}</h3><p class="muted">{text}</p></div>)}</div></div></section>
-<section class="section faq" id="faq"><div class="container"><header class="section-head"><span class="eyebrow">FAQ</span><h2>Questions traders ask us</h2><p>Quick answers about accounts, platforms and how forex trading works.</p></header>{[['What is forex trading?','Forex trading is the exchange of one currency for another, with prices moving as global supply and demand changes.'],['How do I open an account?','Choose an account type, register your details and complete the identity verification steps.'],['What is a pip?','A pip is a standard unit used to measure price movement in a currency pair.'],['What leverage do you offer?','Available leverage depends on your account and jurisdiction. Review the product terms before trading.'],['How do I deposit or withdraw?','Available payment methods are shown securely in your client account.'],['Is my money safe?','Client funds are held separately from company funds, subject to applicable requirements.']].map(([q,a],i)=><details open={i===0}><summary>{q}</summary><p class="muted">{a}</p></details>)}</div></section><CTA/></SiteLayout>
-<script>const pathData={beginner:['Learn the basics with zero pressure','Start on a free demo account, follow our structured academy and understand pips, lots and leverage before you risk real money.',["Free demo account with virtual funds","Beginner's guide & video lessons","Standard account with no commission"]],active:['Trade with sharper tools and tighter spreads','Get advanced charting, market insights and a Pro account built for an active routine.',['Tighter spreads on popular markets','Advanced charting tools','Priority support and weekly webinars']],professional:['Bring precision to every position','Access raw spreads, tailored support and tools designed for professional trading.',['Raw spreads with clear commission','Dedicated account manager','Custom reporting and execution routing']]};document.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-path]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const d=pathData[b.dataset.path];document.querySelector('#path-title').textContent=d[0];document.querySelector('#path-desc').textContent=d[1];document.querySelector('#path-list').innerHTML=d[2].map(x=>`<span>${x}</span>`).join('')}));document.querySelector('#guide-form')?.addEventListener('submit',e=>{e.preventDefault();document.querySelector('.toast').textContent='Thanks! Your guide is ready.';document.querySelector('.toast').style.display='block';e.target.reset()});document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));</script>
+
+<SiteLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy" data-aos="fade-up">
+        <span class="badge">
+          <i class="dot"></i> Markets open 24/5 · Forex · Metals · Indices
+        </span>
+        <h1>
+          Trade the world's currency markets with <span>clarity</span> and
+          confidence.
+        </h1>
+        <p>
+          Currency FXM gives traders across multiple countries access to major
+          forex pairs, gold and global indices — with competitive spreads, fast
+          platforms and education at every step.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/signup">
+            Open Account →
+          </a>
+          <a class="btn secondary" href="/signup">
+            Free Demo
+          </a>
+        </div>
+        <small class="muted">
+          Trading involves significant risk of loss. Prices shown are
+          indicative.
+        </small>
+      </div>
+      <div class="ticker" data-aos="fade-up" data-aos-delay="120">
+        {[
+          ["EUR/USD", "1.0862", "+0.21%"],
+          ["GBP/USD", "1.2714", "−0.14%"],
+          ["USD/JPY", "151.42", "+0.32%"],
+          ["XAU/USD", "2,341.60", "+0.48%"],
+        ].map(([pair, price, change]) => (
+          <div>
+            <small>{pair}</small>
+            <b>{price}</b>{" "}
+            <small style="display:inline;color:#42bf6a">{change}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <header class="section-head" data-aos="fade-up">
+        <span class="eyebrow">YOUR TRADING PATH</span>
+        <h2>Wherever you are in your journey, start in the right place</h2>
+        <p>
+          Choose the profile that sounds most like you and we'll point you to
+          the tools, accounts and learning that fit.
+        </p>
+      </header>
+      <div class="tabs" role="tablist">
+        <button class="active" data-path="beginner">
+          Beginner
+        </button>
+        <button data-path="active">Active</button>
+        <button data-path="professional">Professional</button>
+      </div>
+      <article class="card path-content" id="path-card" data-aos="fade-up">
+        <span class="eyebrow">A CONFIDENT FIRST STEP</span>
+        <h3 id="path-title">Learn the basics with zero pressure</h3>
+        <p id="path-desc" class="muted">
+          Start on a free demo account, follow our structured academy and
+          understand pips, lots and leverage before you risk real money.
+        </p>
+        <a class="text-link" href="/#guide">
+          Explore →
+        </a>
+        <div class="checklist" id="path-list">
+          <span>Free demo account with virtual funds</span>
+          <span>Beginner's guide & video lessons</span>
+          <span>Standard account with no commission</span>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="container">
+      <header class="section-head" data-aos="fade-up">
+        <span class="eyebrow">POPULAR MARKETS</span>
+        <h2>Trade the instruments the world watches</h2>
+        <p>
+          From EUR/USD to gold and the US Tech 100, access deep liquidity on the
+          markets that matter.
+        </p>
+        <a class="text-link" href="/markets">
+          View all markets →
+        </a>
+      </header>
+      <MarketCards />
+    </div>
+  </section>
+  <section class="section dark" id="platforms">
+    <div class="container two-col">
+      <div data-aos="fade-right">
+        <span class="eyebrow">PLATFORMS</span>
+        <h2>One account. Every screen.</h2>
+        <p class="muted">
+          Trade from your browser, phone or desktop with synchronised
+          watchlists, advanced charting and one-click order execution.
+        </p>
+        <div class="platform-list">
+          <div class="dark-card platform">
+            ⌘<br />
+            Web
+          </div>
+          <div class="dark-card platform">
+            ▯<br />
+            Mobile
+          </div>
+          <div class="dark-card platform">
+            ▣<br />
+            Desktop
+          </div>
+        </div>
+        <p>
+          <a class="btn primary" href="/#platforms">
+            Explore platforms ↓
+          </a>
+        </p>
+      </div>
+      <div class="chartbox" data-aos="fade-left">
+        Trading workspace preview
+      </div>
+    </div>
+  </section>
+  <SessionClock />
+  <section class="section" id="accounts">
+    <div class="container">
+      <header class="section-head center" data-aos="fade-up">
+        <span class="eyebrow">ACCOUNTS</span>
+        <h2>An account for every style of trading</h2>
+        <p>
+          Compare our three account types. All include access to every platform,
+          free education and segregated client funds.
+        </p>
+      </header>
+      <div class="account-grid" data-aos="fade-up">
+        {[
+          [
+            "Standard",
+            "For new traders",
+            "From 1.0 pips",
+            "All core instruments",
+            "Web, mobile & desktop",
+            "Free education library",
+            "Email & chat support",
+          ],
+          [
+            "Pro",
+            "For active traders",
+            "From 0.6 pips",
+            "Tighter spreads",
+            "Advanced charting tools",
+            "Priority support",
+            "Weekly market webinars",
+          ],
+          [
+            "Elite",
+            "For professionals",
+            "From 0.0 pips",
+            "Raw spreads",
+            "Dedicated account manager",
+            "Faster execution routing",
+            "Custom reporting",
+          ],
+        ].map(([name, sub, price, ...features]) => (
+          <article
+            class:list={["card", "account", name === "Pro" && "popular"]}
+          >
+            <span class="eyebrow">{name === "Pro" ? "MOST POPULAR" : sub}</span>
+            <h3>{name}</h3>
+            <h2>{price}</h2>
+            <small>Commission: {name === "Elite" ? "[Per lot]" : "None"}</small>
+            <ul>
+              {features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            <a class="btn primary" href="/signup">
+              Open {name}
+            </a>
+          </article>
+        ))}
+      </div>
+      <h3 class="account-compare-title">Compare accounts side by side</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>FEATURE</th>
+              <th>STANDARD</th>
+              <th>PRO</th>
+              <th>ELITE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              [
+                "Minimum deposit",
+                "[Min. deposit]",
+                "[Min. deposit]",
+                "[Min. deposit]",
+              ],
+              ["Spreads", "From 1.0 pips", "From 0.6 pips", "From 0.0 pips"],
+              ["Commission", "None", "None", "[Per lot]"],
+              [
+                "Max leverage",
+                "[Max leverage]",
+                "[Max leverage]",
+                "[Max leverage]",
+              ],
+            ].map((row) => (
+              <tr>
+                {row.map((x) => (
+                  <td>{x}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section alt" id="guide">
+    <div class="container two-col">
+      <div
+        class="guide-visual"
+        data-aos="fade-right"
+        role="img"
+        aria-label="Illustrated cover of the Currency FXM Forex Beginner's Guide"
+      >
+        <div class="guide-orbit" aria-hidden="true"></div>
+        <article class="guide-book" aria-hidden="true">
+          <span class="guide-book-kicker">THE CURRENCY FXM FIELD GUIDE</span>
+          <span class="guide-book-mark">FX</span>
+          <h3>
+            Forex
+            <br />
+            <em>Beginner's</em>
+            <br />
+            Guide
+          </h3>
+          <p>
+            Understand the markets.
+            <br />
+            Build your plan.
+          </p>
+          <svg class="guide-book-chart" viewBox="0 0 240 70" fill="none">
+            <path d="M2 57 35 48 61 53 88 29 116 39 145 18 173 29 205 8 238 16" />
+            <path
+              class="guide-book-chart-grid"
+              d="M1 68H239M1 36H239M1 3H239"
+            />
+          </svg>
+          <span class="guide-book-edition">A PRACTICAL DIGITAL EDITION</span>
+        </article>
+        <div class="guide-float-card" aria-hidden="true">
+          <span class="guide-float-icon">✓</span>
+          <span>
+            <small>START WITH THE BASICS</small>
+            <strong>Learn at your pace</strong>
+          </span>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <span class="eyebrow">FREE DOWNLOAD</span>
+        <h2>The Forex Beginner's Guide</h2>
+        <p>
+          A 30-page, jargon-free introduction to how currency markets work:
+          reading quotes, calculating pips, using leverage responsibly and
+          building a simple risk plan.
+        </p>
+        <p>
+          📖 How currency pairs are priced
+          <br />
+          📖 Pips, lots and margin explained
+          <br />
+          📖 Reading a candlestick chart
+          <br />
+          📖 Risk management basics
+        </p>
+        <form class="card form-card" id="guide-form">
+          <label>
+            Full name
+            <input required name="name" autocomplete="name" />
+          </label>
+          <label>
+            Email address
+            <input required type="email" name="email" autocomplete="email" />
+          </label>
+          <label>
+            <input type="checkbox" required /> I agree to receive market
+            insights and marketing emails from Currency FXM. I can unsubscribe
+            at any time.
+          </label>
+          <button class="btn primary" type="submit">
+            Download the guide
+          </button>
+          <small class="muted">
+            We respect your privacy. See our privacy policy for details.
+          </small>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <header class="section-head center" data-aos="fade-up">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Start trading in 4 simple steps</h2>
+      </header>
+      <div class="steps">
+        {[
+          [
+            "♙",
+            "REGISTER",
+            "Create your account in a few minutes with basic details.",
+          ],
+          ["▤", "VERIFY", "Upload your ID and proof of address securely."],
+          [
+            "▣",
+            "FUND",
+            "Deposit using your preferred supported payment method.",
+          ],
+          ["↗", "TRADE", "Access 12+ markets on web, mobile or desktop."],
+        ].map(([icon, label, text], i) => (
+          <div class="step" data-aos="fade-up" data-aos-delay={i * 150}>
+            <div class="step-icon">{icon}</div>
+            <div>
+              <small class="eyebrow">STEP {i + 1}</small>
+              <h3 class="step-title">
+                {label[0] + label.slice(1).toLowerCase()}
+              </h3>
+              <p class="muted">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section dark" id="trust">
+    <div class="container">
+      <header class="section-head" data-aos="fade-up">
+        <span class="eyebrow">WHY CURRENCY FXM</span>
+        <h2>Built around your confidence</h2>
+      </header>
+      <div class="trust-grid" data-aos="fade-up">
+        {[
+          [
+            "🔒",
+            "Segregated funds",
+            "Client money is held separately from company funds in [Bank tier] banks.",
+          ],
+          [
+            "▥",
+            "Transparent pricing",
+            "Clear spreads and commissions, with no hidden fees on trades.",
+          ],
+          [
+            "↯",
+            "Fast execution",
+            "Responsive platforms keep your trading decisions moving.",
+          ],
+          [
+            "✓",
+            "Support when needed",
+            "Our team is here to help you navigate your account.",
+          ],
+        ].map(([icon, title, text]) => (
+          <div class="dark-card">
+            <div class="trust-icon">{icon}</div>
+            <h3>{title}</h3>
+            <p class="muted">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section faq" id="faq">
+    <div class="container">
+      <header class="section-head" data-aos="fade-up">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions traders ask us</h2>
+        <p>
+          Quick answers about accounts, platforms and how forex trading works.
+        </p>
+      </header>
+      {[
+        [
+          "What is forex trading?",
+          "Forex trading is the exchange of one currency for another, with prices moving as global supply and demand changes.",
+        ],
+        [
+          "How do I open an account?",
+          "Choose an account type, register your details and complete the identity verification steps.",
+        ],
+        [
+          "What is a pip?",
+          "A pip is a standard unit used to measure price movement in a currency pair.",
+        ],
+        [
+          "What leverage do you offer?",
+          "Available leverage depends on your account and jurisdiction. Review the product terms before trading.",
+        ],
+        [
+          "How do I deposit or withdraw?",
+          "Available payment methods are shown securely in your client account.",
+        ],
+        [
+          "Is my money safe?",
+          "Client funds are held separately from company funds, subject to applicable requirements.",
+        ],
+      ].map(([q, a], i) => (
+        <details open={i === 0}>
+          <summary>{q}</summary>
+          <p class="muted">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <CTA />
+</SiteLayout>
+<script>
+  const pathData = {
+    beginner: [
+      "Learn the basics with zero pressure",
+      "Start on a free demo account, follow our structured academy and understand pips, lots and leverage before you risk real money.",
+      [
+        "Free demo account with virtual funds",
+        "Beginner's guide & video lessons",
+        "Standard account with no commission",
+      ],
+    ],
+    active: [
+      "Trade with sharper tools and tighter spreads",
+      "Get advanced charting, market insights and a Pro account built for an active routine.",
+      [
+        "Tighter spreads on popular markets",
+        "Advanced charting tools",
+        "Priority support and weekly webinars",
+      ],
+    ],
+    professional: [
+      "Bring precision to every position",
+      "Access raw spreads, tailored support and tools designed for professional trading.",
+      [
+        "Raw spreads with clear commission",
+        "Dedicated account manager",
+        "Custom reporting and execution routing",
+      ],
+    ],
+  };
+  document.querySelectorAll("[data-path]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document
+        .querySelectorAll("[data-path]")
+        .forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      const d = pathData[b.dataset.path];
+      document.querySelector("#path-title").textContent = d[0];
+      document.querySelector("#path-desc").textContent = d[1];
+      document.querySelector("#path-list").innerHTML = d[2]
+        .map((x) => `<span>${x}</span>`)
+        .join("");
+    }),
+  );
+  document.querySelector("#guide-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.querySelector(".toast").textContent =
+      "Thanks! Your guide is ready.";
+    document.querySelector(".toast").style.display = "block";
+    e.target.reset();
+  });
+  document.querySelectorAll(".faq details").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open)
+        document.querySelectorAll(".faq details").forEach((o) => {
+          if (o !== d) o.open = false;
+        });
+    }),
+  );
+</script>
