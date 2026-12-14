@@ -1,4 +1,75 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Log in | Currency FXM</title><link rel="icon" href="/favicon.svg"/></head><body><main class="auth-page"><form class="auth" novalidate><a class="logo" href="/"><img src="/logo.svg" alt=""/><span>Currency <em>FXM</em></span></a><h1 style="font-size:2.5rem;margin:38px 0 10px">Log in</h1><p class="muted">Welcome back.</p><button type="button" class="google">🌐 &nbsp; Continue with Google</button><label>Email<input name="email" type="email" placeholder="you@example.com" required/></label><div class="error" data-error="email"></div><label>Password<input name="password" type="password" placeholder="Password" required/></label><div class="error" data-error="password"></div><button class="btn primary" style="width:100%;margin-top:12px">Log in →</button><p style="text-align:center;color:#9aa3b2">Need an account? <a style="color:var(--teal)" href="/signup">Create an account</a></p></form></main><div class="toast"></div><script>document.querySelector('.auth').addEventListener('submit',e=>{e.preventDefault();const f=e.target;document.querySelector('[data-error=email]').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)?'':'Enter a valid email address.';document.querySelector('[data-error=password]').textContent=f.password.value.length>=8?'':'Password must be at least 8 characters.';if(f.querySelector('.error:not(:empty)'))return;const t=document.querySelector('.toast');t.textContent='You are signed in for this preview.';t.style.display='block'});</script></body></html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Log in | Currency FXM</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <form class="auth" novalidate>
+        <a class="logo" href="/">
+          <img src="/logo.svg" alt="" />
+          <span>
+            Currency <em>FXM</em>
+          </span>
+        </a>
+        <h1 class="auth-title">Log in</h1>
+        <p class="muted">Welcome back.</p>
+        <button type="button" class="google">
+          🌐 &nbsp; Continue with Google
+        </button>
+        <label>
+          Email
+          <input
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          />
+        </label>
+        <div class="error" data-error="email"></div>
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            required
+          />
+        </label>
+        <div class="error" data-error="password"></div>
+        <button class="btn primary auth-submit">Log in →</button>
+        <p class="auth-switch">
+          Need an account?{" "}
+          <a class="text-link" href="/signup">
+            Create an account
+          </a>
+        </p>
+      </form>
+    </main>
+    <div class="toast"></div>
+    <script>
+      document.querySelector(".auth").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target;
+        document.querySelector("[data-error=email]").textContent =
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)
+            ? ""
+            : "Enter a valid email address.";
+        document.querySelector("[data-error=password]").textContent =
+          f.password.value.length >= 8
+            ? ""
+            : "Password must be at least 8 characters.";
+        if (f.querySelector(".error:not(:empty)")) return;
+        const t = document.querySelector(".toast");
+        t.textContent = "You are signed in for this preview.";
+        t.style.display = "block";
+      });
+    </script>
+  </body>
+</html>
