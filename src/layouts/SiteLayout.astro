@@ -9,26 +9,26 @@ const groups = {
   MARKETS: [
     ["All markets", "/markets"],
     ["EUR/USD", "/markets/eur-usd"],
-    ["Market analysis", "/markets#chart"],
+    ["Market analysis", "/markets/analysis"],
   ],
   ACCOUNTS: [
-    ["Account types", "/#accounts"],
-    ["Free demo account", "/signup"],
-    ["Open live account", "/signup"],
+    ["Account types", "/accounts"],
+    ["Free demo account", "/accounts/demo"],
+    ["Open live account", "/accounts/open-live"],
   ],
-  PLATFORMS: [["Web, mobile & desktop", "/#platforms"]],
+  PLATFORMS: [["Web, mobile & desktop", "/platforms"]],
   TOOLS: [
-    ["Trading calculators", "/#tools"],
-    ["Economic calendar", "/#tools"],
+    ["Trading calculators", "/tools"],
+    ["Economic calendar", "/tools/economic-calendar"],
   ],
   LEARN: [
-    ["Trading academy", "/#guide"],
-    ["Webinars", "/#guide"],
-    ["FAQ", "/#faq"],
+    ["Trading academy", "/learn"],
+    ["Webinars", "/webinars"],
+    ["FAQ", "/faq"],
   ],
   COMPANY: [
-    ["About us", "/#trust"],
-    ["Contact", "/#footer"],
+    ["About us", "/about"],
+    ["Contact", "/contact"],
     ["Client login", "/login"],
   ],
 };
@@ -53,11 +53,11 @@ const groups = {
         </a>
         <nav class="desktop-nav">
           <a href="/markets">Markets</a>
-          <a href="/#accounts">Accounts</a>
-          <a href="/#platforms">Platforms</a>
-          <a href="/#tools">Tools</a>
-          <a href="/#guide">Learn</a>
-          <a href="/#footer">Company</a>
+          <a href="/accounts">Accounts</a>
+          <a href="/platforms">Platforms</a>
+          <a href="/tools">Tools</a>
+          <a href="/learn">Learn</a>
+          <a href="/about">Company</a>
           <a href="/login">Log in</a>
           <a class="btn primary" href="/signup">
             Open Account →
@@ -109,27 +109,27 @@ const groups = {
             {Object.entries({
               Trading: [
                 ["Markets", "/markets"],
-                ["Account types", "/#accounts"],
-                ["Platforms", "/#platforms"],
-                ["Tools & calculators", "/#tools"],
+                ["Account types", "/accounts"],
+                ["Platforms", "/platforms"],
+                ["Tools & calculators", "/tools"],
               ],
               Learn: [
-                ["Trading academy", "/#guide"],
-                ["Market analysis", "/markets"],
-                ["Webinars", "/#guide"],
-                ["FAQ", "/#faq"],
+                ["Trading academy", "/learn"],
+                ["Market analysis", "/markets/analysis"],
+                ["Webinars", "/webinars"],
+                ["FAQ", "/faq"],
               ],
               Company: [
-                ["About us", "/#trust"],
-                ["Contact", "/#footer"],
-                ["Free demo", "/signup"],
+                ["About us", "/about"],
+                ["Contact", "/contact"],
+                ["Free demo", "/accounts/demo"],
                 ["Client login", "/login"],
               ],
               Legal: [
-                ["Risk disclosure", "/#risk"],
-                ["Privacy policy", "/#risk"],
-                ["Terms & conditions", "/#risk"],
-                ["Cookie policy", "/#risk"],
+                ["Risk disclosure", "/legal/risk-disclosure"],
+                ["Privacy policy", "/legal/privacy"],
+                ["Terms & conditions", "/legal/terms"],
+                ["Cookie policy", "/legal/cookies"],
               ],
             }).map(([group, links]) => (
               <div>
@@ -162,7 +162,7 @@ const groups = {
       <p>
         We use essential cookies to run this site and, with your permission,
         analytics and marketing cookies to improve it. See our{" "}
-        <a href="/#risk" style="color:var(--teal)">
+        <a href="/legal/cookies" class="text-link">
           cookie policy
         </a>
         .

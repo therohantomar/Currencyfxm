@@ -1,0 +1,85 @@
+<section class="pip-calculator card" aria-labelledby="pip-calculator-title" data-aos="fade-up">
+  <header class="pip-calculator-heading">
+    <span class="eyebrow">FOREX CALCULATOR</span>
+    <h2 id="pip-calculator-title">Pip value calculator</h2>
+    <p>Estimate how much a one-pip price move represents for your selected pair and trade size.</p>
+  </header>
+
+  <div class="pip-calculator-grid">
+    <form class="pip-calculator-fields" data-pip-calculator>
+      <label class="calculator-field" for="pip-pair">
+        Currency pair
+        <select id="pip-pair" name="pair">
+          <option value="EUR/USD" data-quote="USD" data-pip-size="0.0001">EUR/USD</option>
+          <option value="GBP/USD" data-quote="USD" data-pip-size="0.0001">GBP/USD</option>
+          <option value="AUD/USD" data-quote="USD" data-pip-size="0.0001">AUD/USD</option>
+          <option value="NZD/USD" data-quote="USD" data-pip-size="0.0001">NZD/USD</option>
+          <option value="USD/CAD" data-quote="CAD" data-pip-size="0.0001">USD/CAD</option>
+          <option value="USD/CHF" data-quote="CHF" data-pip-size="0.0001">USD/CHF</option>
+          <option value="EUR/GBP" data-quote="GBP" data-pip-size="0.0001">EUR/GBP</option>
+          <option value="USD/JPY" data-quote="JPY" data-pip-size="0.01">USD/JPY</option>
+          <option value="EUR/JPY" data-quote="JPY" data-pip-size="0.01">EUR/JPY</option>
+          <option value="GBP/JPY" data-quote="JPY" data-pip-size="0.01">GBP/JPY</option>
+        </select>
+      </label>
+
+      <label class="calculator-field" for="pip-lots">
+        Trade size (lots)
+        <input id="pip-lots" name="lots" type="number" min="0.01" max="1000" step="0.01" value="1" inputmode="decimal" />
+        <small>1 standard lot is assumed to equal 100,000 base-currency units.</small>
+      </label>
+    </form>
+
+    <output class="pip-result" aria-live="polite" aria-atomic="true">
+      <span class="pip-result-label">ESTIMATED VALUE PER PIP</span>
+      <strong id="pip-value">$10.00</strong>
+      <span id="pip-currency">USD per pip</span>
+      <div class="pip-formula" id="pip-formula">1.00 lots × 100,000 units × 0.0001 pip</div>
+    </output>
+  </div>
+
+  <p class="calculator-disclaimer" role="note">
+    This estimate is shown in the pair’s quote currency. If your account uses a different currency, you’ll need a current exchange rate to convert it. Contract sizes and pip conventions can vary by instrument or broker; verify the product specifications. No live prices or exchange rates are used.
+  </p>
+</section>
+
+<script>
+  const calculator = document.querySelector<HTMLFormElement>("[data-pip-calculator]");
+  const pairSelect = document.querySelector<HTMLSelectElement>("#pip-pair");
+  const lotsInput = document.querySelector<HTMLInputElement>("#pip-lots");
+  const valueOutput = document.querySelector<HTMLElement>("#pip-value");
+  const currencyOutput = document.querySelector<HTMLElement>("#pip-currency");
+  const formulaOutput = document.querySelector<HTMLElement>("#pip-formula");
+
+  const updatePipValue = () => {
+    if (!pairSelect || !lotsInput || !valueOutput || !currencyOutput || !formulaOutput) return;
+
+    const selectedOption = pairSelect.selectedOptions[0];
+    const quoteCurrency = selectedOption.dataset.quote ?? "USD";
+    const pipSize = Number(selectedOption.dataset.pipSize ?? "0.0001");
+    const lots = Number(lotsInput.value);
+    const valid = Number.isFinite(lots) && lots >= 0.01 && lots <= 1000;
+
+    lotsInput.setAttribute("aria-invalid", String(!valid));
+    if (!valid) {
+      valueOutput.textContent = "—";
+      currencyOutput.textContent = "Enter 0.01–1,000 lots";
+      formulaOutput.textContent = "Enter a valid trade size to calculate the estimate.";
+      return;
+    }
+
+    const pipValue = lots * 100_000 * pipSize;
+    const maximumFractionDigits = quoteCurrency === "JPY" ? 0 : 2;
+    valueOutput.textContent = new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: quoteCurrency,
+      maximumFractionDigits,
+    }).format(pipValue);
+    currencyOutput.textContent = `${quoteCurrency} per pip`;
+    formulaOutput.textContent = `${lots.toFixed(2)} lots × 100,000 units × ${pipSize} pip`;
+  };
+
+  calculator?.addEventListener("input", updatePipValue);
+  calculator?.addEventListener("change", updatePipValue);
+  updatePipValue();
+</script>
