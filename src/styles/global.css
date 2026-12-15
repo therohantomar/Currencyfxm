@@ -133,6 +133,51 @@ svg {
 .section-head.center p {
   margin-inline: auto;
 }
+.menu-page-sections {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+.menu-page-card h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  letter-spacing: -0.025em;
+}
+.menu-page-card p {
+  color: var(--muted);
+}
+.menu-page-card ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.25rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+.menu-page-card li::marker {
+  color: var(--teal-dark);
+}
+.menu-page-number {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 1.25rem;
+  place-items: center;
+  border: 1px solid rgb(0 182 162 / 20%);
+  border-radius: 0.75rem;
+  color: var(--teal-dark);
+  background: rgb(0 182 162 / 8%);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.menu-page-note {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgb(0 182 162 / 16%);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  color: #344459;
+  background: #eef7f6;
+  font-size: 0.9rem;
+}
 .dark {
   color: var(--white);
   background: var(--navy);
@@ -365,6 +410,28 @@ svg {
 }
 .hero-copy {
   max-width: 780px;
+}
+.page-hero {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  color: #aebccc;
+  font-size: 0.85rem;
+}
+.breadcrumb a:hover {
+  color: white;
+}
+.breadcrumb [aria-current="page"] {
+  color: #e4ebf2;
+}
+.page-hero .hero-copy {
+  max-width: 760px;
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .hero h1 {
   max-width: 12ch;
@@ -770,6 +837,109 @@ svg {
   flex: 0 0 auto;
   margin-top: 0.2rem;
   accent-color: var(--teal-dark);
+}
+.pip-calculator {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.pip-calculator-heading {
+  max-width: 680px;
+  margin-bottom: 1.75rem;
+}
+.pip-calculator-heading h2 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+}
+.pip-calculator-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+.pip-calculator-grid {
+  display: grid;
+  gap: 1rem;
+}
+.pip-calculator-fields {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+}
+.calculator-field {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.calculator-field select,
+.calculator-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d7e0e8;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+}
+.calculator-field select:focus,
+.calculator-field input:focus {
+  border-color: var(--teal-dark);
+  outline: 3px solid rgb(0 182 162 / 14%);
+}
+.calculator-field input[aria-invalid="true"] {
+  border-color: var(--negative);
+}
+.calculator-field small {
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.pip-result {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: var(--radius-lg);
+  color: white;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(0 182 162 / 18%), transparent 55%),
+    var(--navy);
+}
+.pip-result-label {
+  color: #9fced0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.pip-result strong {
+  margin-top: 0.65rem;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+#pip-currency {
+  margin-top: 0.35rem;
+  color: #b4c1ce;
+  font-size: 0.9rem;
+}
+.pip-formula {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: #c1cbd6;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.calculator-disclaimer {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
 }
 .steps {
   display: grid;
@@ -1402,6 +1572,13 @@ svg {
 }
 
 @media (min-width: 640px) {
+  .pip-calculator-grid {
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+    align-items: stretch;
+  }
+  .menu-page-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .container {
     width: min(var(--container), calc(100% - 4rem));
   }
