@@ -1,0 +1,76 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CTA from "../components/CTA.astro";
+import ForexPipCalculator from "../components/ForexPipCalculator.astro";
+import { menuPages } from "../data/menu-pages";
+
+export function getStaticPaths() {
+  return menuPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<SiteLayout
+  title={`${page.title} | Currency FXM`}
+  description={page.description}
+>
+  <section class="hero page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.title}</span>
+      </nav>
+      <div class="hero-copy" data-aos="fade-up">
+        <span class="eyebrow">{page.eyebrow}</span>
+        <h1>{page.title}</h1>
+        <p>{page.description}</p>
+        {page.ctaLabel && page.ctaHref && (
+          <div class="hero-actions">
+            <a class="btn primary" href={page.ctaHref}>
+              {page.ctaLabel} →
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {page.slug === "tools" && <ForexPipCalculator />}
+      <div class="menu-page-sections">
+        {page.sections.map((section, index) => (
+          <article
+            class="card menu-page-card"
+            data-aos="fade-up"
+            data-aos-delay={index * 80}
+          >
+            <span class="menu-page-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+            {section.items && (
+              <ul>
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+      {page.note && (
+        <p class="menu-page-note" role="note">
+          {page.note}
+        </p>
+      )}
+    </div>
+  </section>
+  <CTA />
+</SiteLayout>
