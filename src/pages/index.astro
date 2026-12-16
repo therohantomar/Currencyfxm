@@ -8,15 +8,15 @@ import SessionClock from "../components/SessionClock.astro";
 <SiteLayout>
   <section class="hero">
     <div class="container">
-      <div class="hero-copy" data-aos="fade-up">
-        <span class="badge">
+      <div class="hero-copy">
+        <span class="badge hero-badge">
           <i class="dot"></i> Markets open 24/5 · Forex · Metals · Indices
         </span>
-        <h1>
+        <h1 class="hero-title">
           Trade the world's currency markets with <span>clarity</span> and
           confidence.
         </h1>
-        <p>
+        <p class="hero-description">
           Currency FXM gives traders across multiple countries access to major
           forex pairs, gold and global indices — with competitive spreads, fast
           platforms and education at every step.
@@ -29,19 +29,20 @@ import SessionClock from "../components/SessionClock.astro";
             Free Demo
           </a>
         </div>
-        <small class="muted">
+        <small class="muted hero-risk">
           Trading involves significant risk of loss. Prices shown are
           indicative.
         </small>
       </div>
-      <div class="ticker" data-aos="fade-up" data-aos-delay="120">
+      <div class="hero-growth-line" aria-hidden="true"></div>
+      <div class="ticker hero-ticker">
         {[
           ["EUR/USD", "1.0862", "+0.21%"],
           ["GBP/USD", "1.2714", "−0.14%"],
           ["USD/JPY", "151.42", "+0.32%"],
           ["XAU/USD", "2,341.60", "+0.48%"],
         ].map(([pair, price, change]) => (
-          <div>
+          <div class="hero-ticker-item">
             <small>{pair}</small>
             <b>{price}</b>{" "}
             <small style="display:inline;color:#42bf6a">{change}</small>
@@ -130,9 +131,17 @@ import SessionClock from "../components/SessionClock.astro";
           </a>
         </p>
       </div>
-      <div class="chartbox" data-aos="fade-up">
-        Trading workspace preview
-      </div>
+      <figure class="chartbox" data-aos="fade-up">
+        <img
+          src="/images/platforms.jpg"
+          alt="Dark trading workspace with several market charts displayed across monitors"
+          width="1792"
+          height="1008"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Illustrative trading workspace</figcaption>
+      </figure>
     </div>
   </section>
   <SessionClock />
@@ -433,6 +442,73 @@ import SessionClock from "../components/SessionClock.astro";
   <CTA />
 </SiteLayout>
 <script>
+  import anime from "animejs";
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const heroGrowthLine =
+    document.querySelector<HTMLElement>(".hero-growth-line");
+
+  if (prefersReducedMotion) {
+    if (heroGrowthLine) heroGrowthLine.style.transform = "none";
+  } else {
+    anime({
+      targets: ".hero-badge",
+      opacity: [0, 1],
+      translateY: [14, 0],
+      duration: 420,
+      easing: "easeOutCubic",
+    });
+    anime({
+      targets: ".hero-title",
+      opacity: [0, 1],
+      translateY: [24, 0],
+      duration: 650,
+      delay: 180,
+      easing: "easeOutCubic",
+    });
+    anime({
+      targets: ".hero-description",
+      opacity: [0, 1],
+      translateY: [18, 0],
+      duration: 500,
+      delay: 620,
+      easing: "easeOutCubic",
+    });
+    anime({
+      targets: ".hero-actions .btn",
+      opacity: [0, 1],
+      translateY: [12, 0],
+      duration: 420,
+      delay: anime.stagger(90, { start: 980 }),
+      easing: "easeOutCubic",
+    });
+    anime({
+      targets: ".hero-risk",
+      opacity: [0, 1],
+      translateY: [8, 0],
+      duration: 360,
+      delay: 1370,
+      easing: "easeOutCubic",
+    });
+    anime({
+      targets: ".hero-growth-line",
+      scaleX: [0, 1],
+      duration: 850,
+      delay: 1600,
+      easing: "easeInOutCubic",
+    });
+    anime({
+      targets: ".hero-ticker-item",
+      opacity: [0, 1],
+      translateY: [18, 0],
+      duration: 480,
+      delay: anime.stagger(90, { start: 2300 }),
+      easing: "easeOutCubic",
+    });
+  }
+
   const pathData = {
     beginner: [
       "Learn the basics with zero pressure",
