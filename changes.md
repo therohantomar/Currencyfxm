@@ -13,11 +13,11 @@
 ## Run locally
 
 ```sh
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Create a production build with `npm run build` and preview it with `npm run preview`.
+Create a production build with `bun run build` and preview it with `bun run preview`.
 
 ## Implementation notes
 

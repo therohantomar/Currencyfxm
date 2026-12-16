@@ -33,3 +33,43 @@ const items = [
     </a>
   ))}
 </div>
+
+<script>
+  import anime from "animejs";
+
+  const marketCards = document.querySelectorAll<HTMLElement>(".market-card");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const sparkObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const paths =
+            entry.target.querySelectorAll<SVGPathElement>(".spark path");
+          paths.forEach((path, index) => {
+            const pathLength = path.getTotalLength();
+            path.style.strokeDasharray = `${pathLength}`;
+            path.style.strokeDashoffset = `${pathLength}`;
+            anime({
+              targets: path,
+              strokeDashoffset: 0,
+              opacity: [0.25, 1],
+              duration: 1100,
+              delay: index * 100,
+              easing: "easeOutCubic",
+            });
+          });
+
+          sparkObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.3 },
+    );
+
+    marketCards.forEach((card) => sparkObserver.observe(card));
+  }
+</script>
