@@ -45,7 +45,11 @@ import SessionClock from "../components/SessionClock.astro";
           <div class="hero-ticker-item">
             <small>{pair}</small>
             <b>{price}</b>{" "}
-            <small style="display:inline;color:#42bf6a">{change}</small>
+            <small
+              style={`display:inline;color:${change.startsWith("−") ? "var(--color-rate-down)" : "var(--color-rate-up)"}`}
+            >
+              {change}
+            </small>
           </div>
         ))}
       </div>
