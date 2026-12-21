@@ -51,13 +51,21 @@ const groups = {
             Currency <em>FXM</em>
           </span>
         </a>
-        <nav class="desktop-nav">
-          <a href="/markets">Markets</a>
-          <a href="/accounts">Accounts</a>
-          <a href="/platforms">Platforms</a>
-          <a href="/tools">Tools</a>
-          <a href="/learn">Learn</a>
-          <a href="/about">Company</a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          {Object.entries(groups).map(([name, links]) => (
+            <details class="nav-dropdown">
+              <summary>{name.toLowerCase()}</summary>
+              <div class="nav-submenu">
+                {links
+                  .filter(
+                    ([label]) => name !== "COMPANY" || label !== "Client login",
+                  )
+                  .map(([label, url]) => (
+                    <a href={url}>{label}</a>
+                  ))}
+              </div>
+            </details>
+          ))}
           <a href="/login">Log in</a>
           <a class="btn primary" href="/signup">
             Open Account →
@@ -71,19 +79,19 @@ const groups = {
           ☰
         </button>
       </div>
-      <div class="mobile-menu">
-        <div class="container">
-          {Object.entries(groups).map(([name, links]) => (
-            <div class="group">
-              <strong>{name}</strong>
-              {links.map(([label, url]) => (
-                <a href={url}>{label}</a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
     </header>
+    <nav class="mobile-menu" aria-label="Mobile navigation">
+      <div class="container">
+        {Object.entries(groups).map(([name, links]) => (
+          <div class="group">
+            <strong>{name}</strong>
+            {links.map(([label, url]) => (
+              <a href={url}>{label}</a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </nav>
     <slot />
     <footer class="footer" id="footer">
       <div class="container">
