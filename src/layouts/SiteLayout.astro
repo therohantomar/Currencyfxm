@@ -41,6 +41,9 @@ const groups = {
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -107,11 +110,14 @@ const groups = {
               A multi-asset broker giving traders across multiple countries
               access to forex, metals and indices on fast, reliable platforms.
             </p>
-            <p class="muted">
-              ☎ [Phone number]
-              <br />✉ support@lemoncapitals.com
-              <br />⌖ [Registered office address]
-            </p>
+            <ul class="footer-contact">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <a href="mailto:support@lemoncapitals.com">
+                  support@lemoncapitals.com
+                </a>
+              </li>
+            </ul>
           </div>
           <div class="footer-links">
             {Object.entries({
@@ -170,10 +176,7 @@ const groups = {
       <p>
         We use essential cookies to run this site and, with your permission,
         analytics and marketing cookies to improve it. See our{" "}
-        <a href="/legal/cookies" class="text-link">
-          cookie policy
-        </a>
-        .
+        <a href="/legal/cookies" class="text-link">cookie policy</a>.
       </p>
       <div class="cookie-actions">
         <button class="btn primary" data-cookie="accept">
