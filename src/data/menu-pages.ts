@@ -62,7 +62,7 @@ export const menuPages: MenuPage[] = [
         body: "Consider the products you intend to trade, your experience, the total costs and the level of risk you can afford. Demo trading can help you learn a platform, but it does not reproduce all conditions of live trading.",
       },
     ],
-    note: "Account features and pricing shown in this preview require confirmation by Currency FXM before publication.",
+    note: "Account features and pricing shown in this preview require confirmation by LemonCapitals before publication.",
     ctaLabel: "View account comparison",
     ctaHref: "/#accounts",
   },
@@ -89,7 +89,7 @@ export const menuPages: MenuPage[] = [
     ],
     note: "Demo account creation is not connected on this preview site. The sign-up form is for interface demonstration only.",
     ctaLabel: "Go to sign up preview",
-    ctaHref: "https://client.currencyfxm.net/signup",
+    ctaHref: "https://client.lemoncapitals.net/signup",
   },
   {
     slug: "accounts/open-live",
@@ -114,7 +114,7 @@ export const menuPages: MenuPage[] = [
     ],
     note: "Live applications and identity verification are not connected on this preview site.",
     ctaLabel: "Open sign-up preview",
-    ctaHref: "https://client.currencyfxm.net/signup",
+    ctaHref: "https://client.lemoncapitals.net/signup",
   },
   {
     slug: "platforms",
@@ -134,7 +134,7 @@ export const menuPages: MenuPage[] = [
       },
       {
         title: "Platform availability",
-        body: "Platform downloads, live market data and account synchronisation are not connected in this preview. Confirm supported devices and features with Currency FXM before launch.",
+        body: "Platform downloads, live market data and account synchronisation are not connected in this preview. Confirm supported devices and features with LemonCapitals before launch.",
       },
     ],
     ctaLabel: "Explore markets",
@@ -149,7 +149,7 @@ export const menuPages: MenuPage[] = [
     sections: [
       {
         title: "A workspace for the browser",
-        body: "The final web platform, supported browsers, instruments and features should be confirmed by Currency FXM. No live platform connection is currently available from this page.",
+        body: "The final web platform, supported browsers, instruments and features should be confirmed by LemonCapitals. No live platform connection is currently available from this page.",
         items: [
           "Browser compatibility: to be confirmed.",
           "Platform access: to be confirmed.",
@@ -187,7 +187,7 @@ export const menuPages: MenuPage[] = [
     sections: [
       {
         title: "Check requirements before installing",
-        body: "The desktop application, supported operating systems, system requirements and download links are not connected on this preview. Use only official installation sources provided by Currency FXM.",
+        body: "The desktop application, supported operating systems, system requirements and download links are not connected on this preview. Use only official installation sources provided by LemonCapitals.",
         items: [
           "Supported operating systems: to be confirmed.",
           "Application download: to be confirmed.",
@@ -317,18 +317,18 @@ export const menuPages: MenuPage[] = [
       },
       {
         title: "How can I contact support?",
-        body: "Use the contact page to find the currently listed support channel. Business contact details should be verified by Currency FXM before launch.",
+        body: "Use the contact page to find the currently listed support channel. Business contact details should be verified by LemonCapitals before launch.",
       },
     ],
-    ctaLabel: "Contact Currency FXM",
+    ctaLabel: "Contact LemonCapitals",
     ctaHref: "/contact",
   },
   {
     slug: "about",
-    title: "About Currency FXM",
+    title: "About LemonCapitals",
     eyebrow: "ABOUT US",
     description:
-      "Currency FXM provides access to information about forex, metals and indices, with educational resources to help visitors understand the markets.",
+      "LemonCapitals provides access to information about forex, metals and indices, with educational resources to help visitors understand the markets.",
     sections: [
       {
         title: "Our approach",
@@ -341,7 +341,7 @@ export const menuPages: MenuPage[] = [
       },
       {
         title: "Company details",
-        body: "Company history, legal entity, regulatory status, office information and service jurisdictions must be supplied and verified by Currency FXM before publication.",
+        body: "Company history, legal entity, regulatory status, office information and service jurisdictions must be supplied and verified by LemonCapitals before publication.",
       },
     ],
     note: "Company and regulatory details are placeholders pending verification.",
@@ -350,14 +350,14 @@ export const menuPages: MenuPage[] = [
   },
   {
     slug: "contact",
-    title: "Contact Currency FXM",
+    title: "Contact LemonCapitals",
     eyebrow: "HOW CAN WE HELP?",
     description:
-      "For account or platform questions, use the support contact details confirmed by Currency FXM for your region.",
+      "For account or platform questions, use the support contact details confirmed by LemonCapitals for your region.",
     sections: [
       {
         title: "Customer support",
-        body: "Email: support@currencyfxm.com. Please verify this address and the applicable support hours before launch. Do not send passwords, card details or other sensitive information by email.",
+        body: "Email: support@lemoncapitals.com. Please verify this address and the applicable support hours before launch. Do not send passwords, card details or other sensitive information by email.",
         items: [
           "Phone: [Phone number to be supplied].",
           "Office: [Registered office address to be supplied].",
@@ -399,7 +399,7 @@ export const menuPages: MenuPage[] = [
     title: "Privacy policy",
     eyebrow: "YOUR PRIVACY",
     description:
-      "This draft explains the information a privacy notice should cover. It is not a final statement of Currency FXM’s data practices.",
+      "This draft explains the information a privacy notice should cover. It is not a final statement of LemonCapitals’ data practices.",
     sections: [
       {
         title: "Information and purposes",
@@ -410,7 +410,7 @@ export const menuPages: MenuPage[] = [
         body: "The final notice should explain applicable privacy rights, retention periods, international transfers, complaint channels and how to contact the responsible privacy team.",
       },
     ],
-    note: "Draft template only. Currency FXM must provide its actual data practices and obtain legal review before publication.",
+    note: "Draft template only. LemonCapitals must provide its actual data practices and obtain legal review before publication.",
   },
   {
     slug: "legal/terms",

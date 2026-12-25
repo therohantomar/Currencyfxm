@@ -1,23 +1,25 @@
 ---
 const items = [
-  ["🇪🇺 🇺🇸", "EUR/USD", "Euro / US Dollar", "+0.21%", "0.6", false],
-  ["🇬🇧 🇺🇸", "GBP/USD", "British Pound / US Dollar", "−0.14%", "0.8", true],
-  ["🇺🇸 🇯🇵", "USD/JPY", "US Dollar / Japanese Yen", "+0.32%", "0.7", false],
-  ["🇦🇺 🇺🇸", "AUD/USD", "Australian Dollar / US Dollar", "−0.08%", "0.9", true],
-  ["🥇", "XAU/USD", "Gold / US Dollar", "+0.48%", "12", false],
+  ["€", "EUR/USD", "Euro / US Dollar", "+0.21%", "0.6", false, "/markets/eur-usd"],
+  ["£", "GBP/USD", "British Pound / US Dollar", "−0.14%", "0.8", true, "/markets"],
+  ["$", "USD/JPY", "US Dollar / Japanese Yen", "+0.32%", "0.7", false, "/markets"],
+  ["A$", "AUD/USD", "Australian Dollar / US Dollar", "−0.08%", "0.9", true, "/markets"],
+  ["Au", "XAU/USD", "Gold / US Dollar", "+0.48%", "12", false, "/markets"],
 ];
 ---
 
 <div class="grid cols-3">
-  {items.map(([flag, pair, name, change, spread, down], i) => (
+  {items.map(([symbol, pair, name, change, spread, down, href], i) => (
     <a
       class="card market-card"
-      href="/markets/eur-usd"
+      href={href}
       data-aos="zoom-in"
       data-aos-delay={i * 80}
     >
-      <span>{flag}</span>
-      <span class:list={["change", down && "down"]}>{change}</span>
+      <div class="market-head">
+        <span class="market-symbol">{symbol}</span>
+        <span class:list={["change", down && "down"]}>{change}</span>
+      </div>
       <h3 class="market-pair">{pair}</h3>
       <small class="muted">{name}</small>
       <svg class="spark" viewBox="0 0 220 45" preserveAspectRatio="none">

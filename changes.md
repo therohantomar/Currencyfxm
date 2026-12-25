@@ -3,7 +3,7 @@
 ## 2026-12-15 — Initial Astro website
 
 - Set up an Astro static site with Tailwind CSS and AOS dependencies, plus `dev`, `build`, and `preview` scripts.
-- Added a responsive Currency FXM visual system, logo and favicon, shared navigation, mobile menu, cookie consent banner, footer, and reusable CTA.
+- Added a responsive LemonCapitals visual system, logo and favicon, shared navigation, mobile menu, cookie consent banner, footer, and reusable CTA.
 - Built the home page with hero, trading path tabs, market cards, platform section, live UTC clock, account cards and comparison table, guide form, onboarding steps, trust cards, and FAQ.
 - Added `/markets` with searchable, tabbed instrument listings and a `/markets/eur-usd` instrument detail page.
 - Added front-end `/signup` and `/login` forms with email and password validation feedback.
