@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "lemoncapitals-site",
+      "name": "currencyfxm-site",
       "dependencies": {
         "@astrojs/tailwind": "^5.1.5",
         "animejs": "^3.2.2",

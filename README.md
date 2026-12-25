@@ -1,4 +1,4 @@
-# LemonCapitals
+# Currency FXM
 
 ## Design system palette
 
@@ -6,7 +6,7 @@ The shared color tokens live in `src/styles/global.css` and are exposed as Tailw
 
 | Token                   | Color     | Use                                        |
 | ----------------------- | --------- | ------------------------------------------ |
-| `--color-primary`       | `#FFF44F` | LemonCapitals lemon surfaces and accents   |
+| `--color-primary`       | `#FFF44F` | FXM lemon surfaces and accents   |
 | `--color-primary-hover` | `#E6CC00` | Hover and active states                    |
 | `--color-background`    | `#FFFDE7` | Main page background                       |
 | `--color-text`          | `#0F172A` | Text, including all text on lemon surfaces |
