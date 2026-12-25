@@ -1,75 +1,26 @@
----
-import "../styles/global.css";
----
-
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="refresh"
+      content="0; url=https://client.currencyfxm.net/signup"
+    />
+    <link rel="canonical" href="https://client.currencyfxm.net/signup" />
     <title>Create account | Currency FXM</title>
     <link rel="icon" href="/favicon.svg" />
+    <script>
+      window.location.replace("https://client.currencyfxm.net/signup");
+    </script>
   </head>
   <body>
-    <main class="auth-page">
-      <form class="auth" data-auth="signup" novalidate>
-        <a class="logo" href="/">
-          <img src="/logo.svg" alt="" />
-          <span>
-            Currency <em>FXM</em>
-          </span>
-        </a>
-        <h1 class="auth-title">Create account</h1>
-        <p class="muted">Start your Currency FXM journey.</p>
-        <button type="button" class="google">
-          🌐 &nbsp; Continue with Google
-        </button>
-        <label>
-          Email
-          <input
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            required
-          />
-        </label>
-        <div class="error" data-error="email"></div>
-        <label>
-          Password
-          <input
-            name="password"
-            type="password"
-            placeholder="At least 8 characters"
-            required
-          />
-        </label>
-        <div class="error" data-error="password"></div>
-        <button class="btn primary auth-submit">Create account →</button>
-        <p class="auth-switch">
-          Already have an account?{" "}
-          <a class="text-link" href="/login">
-            Log in
-          </a>
-        </p>
-      </form>
-    </main>
-    <div class="toast"></div>
-    <script>
-      document.querySelector(".auth").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const f = e.target,
-          email = f.email.value,
-          pass = f.password.value;
-        document.querySelector("[data-error=email]").textContent =
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-            ? ""
-            : "Enter a valid email address.";
-        document.querySelector("[data-error=password]").textContent =
-          pass.length >= 8 ? "" : "Password must be at least 8 characters.";
-        if (f.querySelector(".error:not(:empty)")) return;
-        const t = document.querySelector(".toast");
-        t.textContent = "Your account details are ready to submit.";
-        t.style.display = "block";
-      });
-    </script>
+    <p>
+      Redirecting to
+      <a href="https://client.currencyfxm.net/signup">
+        client.currencyfxm.net/signup
+      </a>
+      …
+    </p>
   </body>
 </html>

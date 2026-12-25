@@ -89,7 +89,7 @@ export const menuPages: MenuPage[] = [
     ],
     note: "Demo account creation is not connected on this preview site. The sign-up form is for interface demonstration only.",
     ctaLabel: "Go to sign up preview",
-    ctaHref: "/signup",
+    ctaHref: "https://client.currencyfxm.net/signup",
   },
   {
     slug: "accounts/open-live",
@@ -114,7 +114,7 @@ export const menuPages: MenuPage[] = [
     ],
     note: "Live applications and identity verification are not connected on this preview site.",
     ctaLabel: "Open sign-up preview",
-    ctaHref: "/signup",
+    ctaHref: "https://client.currencyfxm.net/signup",
   },
   {
     slug: "platforms",
